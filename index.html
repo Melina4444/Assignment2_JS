@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordle</title>
+    <link rel="stylesheet" href="./styles/style.css">
+    <script src="./js/words.js" defer></script>
+    <script src="./js/valid-guesses.js" defer></script>
+    <script src="./js/logic.js" defer></script>
+</head>
+<body class="border">
+    <header class="header">
+        <h1>Wordle</h1>
+    </header>
+    
+    <div class="popup start">
+        <p> Welcome to my wordle game! Heres how to play: </p>
+        <div class="rules-img">
+            <img src="./images/wordle-rules.jpg" alt="Wordle ruleset" height="auto" width="100%">
+        </div>
+        <button class="start-game-button">Start Game</button>
+    </div>
+    <div class="popup win">
+        <h2> You Win!</h2>
+        <div class="guesses"></div>
+        <button class="start-game-button" id="restart">Play again</button>
+    </div>
+        <div class="attempts"> Attempts Left: 
+            <span id="attempt-display">6</span>
+        </div>
+    <div class="game-grid">
+    <div class="row">
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+    </div>
+
+    <div class="row">
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+    </div>
+
+    <div class="row">
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+    </div>
+
+    <div class="row">
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+    </div>
+
+    <div class="row">
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+    </div>
+
+    <div class="row">
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+        <div class="letter"></div>
+    </div>
+</div>
+<div class="keyboard">
+
+    <div class="keyboard-row">
+        <button class="key">Q</button>
+        <button class="key">W</button>
+        <button class="key">E</button>
+        <button class="key">R</button>
+        <button class="key">T</button>
+        <button class="key">Y</button>
+        <button class="key">U</button>
+        <button class="key">I</button>
+        <button class="key">O</button>
+        <button class="key">P</button>
+    </div>
+
+    <div class="keyboard-row">
+        <button class="key">A</button>
+        <button class="key">S</button>
+        <button class="key">D</button>
+        <button class="key">F</button>
+        <button class="key">G</button>
+        <button class="key">H</button>
+        <button class="key">J</button>
+        <button class="key">K</button>
+        <button class="key">L</button>
+    </div>
+
+    <div class="keyboard-row">
+        <button class="key special">ENTER</button>
+        <button class="key">Z</button>
+        <button class="key">X</button>
+        <button class="key">C</button>
+        <button class="key">V</button>
+        <button class="key">B</button>
+        <button class="key">N</button>
+        <button class="key">M</button>
+        <button class="key special">⌫</button>
+    </div>
+</div>
+
+
+    <footer class="footer">
+        <div class="footer-content"> &copy melina 2026</div>
+    </footer>
+</body>
+</html>
