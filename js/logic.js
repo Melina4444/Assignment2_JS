@@ -15,33 +15,27 @@ function handleShow() {
 handleHide()
 
 // Word selection
-let targetWord = words[Math.floor(Math.random() * words.length)];
+let targetWord = words[Math.floor(Math.random() * words.length)]
 let matchingLetters = []
-let invalidLetters
-let validLetters
 let currentGuess = ""
 let guesses = []
 let attemptsLeft = 6
+let currentRow = 0
+let currentLetter = 0
 
 console.log(targetWord)
-
 
 const attemptDisplay = document.getElementById("attempt-display")
 
 const attemptCount = (attempts) => {
 const p = document.createElement("p")
 p.textContent = attempts
-
 attemptDisplay.append(p)
 }
 
 // KEYBOARD FUNCTIONALITY
 const rows = document.querySelectorAll(".row")
 const keys = document.querySelectorAll(".key")
-
-let currentRow = 0
-let currentLetter = 0
-
 
 //    GAME LOOP 
 
@@ -58,9 +52,9 @@ let currentLetter = 0
      // REMOVE LETTER 
      function removeLetter () {
         if(currentRow >= 6 || currentLetter === 0) {
-            return;
+            return
         }
-        currentLetter--;
+        currentLetter--
         currentGuess = currentGuess.slice(0, -1)
         rows[currentRow].children[currentLetter].textContent = ""
      }
@@ -86,7 +80,7 @@ let currentLetter = 0
     for (let i = 0; i < targetWord.length; i ++) {
         console.log(targetWord[i], currentGuess[i])
 
-    if(currentGuess[i] === targetWord[i]) { // ADD TILE CHECK
+    if(currentGuess[i] === targetWord[i]) { // ADDING TILE CHECK
         matchingLetters++
         letterTiles[i].classList.add("green")
         console.log("matching letters", matchingLetters)
@@ -95,20 +89,17 @@ let currentLetter = 0
     } else {
         letterTiles[i].classList.add("grey")
     }
-    
 } 
     letterTiles.forEach((tile, index) => {
-    tile.style.animationDelay = `${index * 0.2}s`;
+    tile.style.animationDelay = `${index * 0.2}s`
     tile.classList.add("rotate");
-});
-
+})
 
     for (let i = 0; i > currentRow; i++) {
         if( currentRow > 1) {
             currentGuess++
         }
     }
-
          guesses.push(currentGuess)
 
 if (currentGuess === targetWord && currentRow <= 6) {
@@ -119,22 +110,18 @@ if (currentGuess === targetWord && currentRow <= 6) {
        handleShow()
         }, 2000) 
         
-
         if (currentRow >= 6 && currentGuess !== targetWord) {
         alert("Game over")
     }  
          
-
-        // const lastGuess = guesses.pop()
-
 const newParagraph = () => {
-    const guessContainer = document.querySelector(".guesses");
+    const guessContainer = document.querySelector(".guesses")
     const p = document.createElement("p")
     const attemptsP = document.createElement("p")
 
     // All guesses except the last one
     const yellowText = document.createElement("span")
-    yellowText.textContent = ` ${guesses.slice(0, -1).join(", ")}  `
+    yellowText.textContent = `${guesses.slice(0, -1).join(", ")}`
     yellowText.classList.add("yellow-guess")
 
     const andText = document.createElement ("span")
@@ -144,23 +131,20 @@ const newParagraph = () => {
     // The last guess
     const greenText = document.createElement ("span")
     greenText.textContent = `${guesses[guesses.length - 1]}.`
-    greenText.classList.add("green-guess");
+    greenText.classList.add("green-guess")
 
     if (guesses.length === 1) {
             p.textContent = "You guessed the word with only one attempt! The word was: "    
     } else {
-    p.textContent = "You guessed the words"    
+    p.textContent = "You guessed the words "    
     }
     p.append(yellowText, andText, greenText)
-    // Number of attempts
-    attemptsP.textContent = `It took you ${guesses.length} attempts.`;
-
-    guessContainer.append(p, attemptsP);
-};
+    attemptsP.textContent = `It took you ${guesses.length} attempts.`
+    guessContainer.append(p, attemptsP)
+}
 
     newParagraph()
-
-        document.getElementById("restart").addEventListener("click", (event) =>{
+        document.getElementById("restart").addEventListener("click", (event) => {
             location.reload()
         })
     }
@@ -170,9 +154,7 @@ const newParagraph = () => {
         currentGuess = ""
         currentRow++
         currentLetter = 0
-
 }
-
      
  // ON-SCREEN KEYBOARD   
 
@@ -183,7 +165,7 @@ keys.forEach(key => {
 
         if (value === "ENTER") {
             submitWord()
-        } else if (value === "⌫" ){
+        } else if (value === "⌫" ) {
             removeLetter()
         } else {
             addLetter(value)
@@ -199,21 +181,17 @@ document.addEventListener("keydown", (event) => {
     if(event.repeat) {
         return
     }
-
     if (/^[A-Z]$/.test(key)) {
-        addLetter(key);
+        addLetter(key)
     } else if (event.key === "Backspace") {
-        removeLetter();
+        removeLetter()
     } else if (event.key === "Enter") {
         submitWord()
 
     }
 })
 
-
-
-
-// 1. Generate a random word DONE
+// 1. Generate a random word
 // 2. Let the user start guessing in the boxes, keyboard should be interactive
 //  Return the valid letters as yellow, correct letters as green and
 //  grey out the wrong letters in the grid and keyboard

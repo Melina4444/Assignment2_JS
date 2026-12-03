@@ -2224,6 +2224,7 @@ const validWords = [
   "steep",
   "plate",
   "trick",
+  "pilot",
   "shake",
   "isles",
   "audio",
